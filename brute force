@@ -1,0 +1,40 @@
+{
+    int n, i, j;
+    double minDist, dist;
+    int p1, p2;
+
+    printf("Enter the number of points: ");
+    scanf("%d", &n);
+
+    struct Point points[n];
+
+    printf("Enter the coordinates (x y):\n");
+    for (i = 0; i < n; i++) {
+        scanf("%d %d", &points[i].x, &points[i].y);
+    }
+    minDist = sqrt(pow(points[1].x - points[0].x, 2) +
+                   pow(points[1].y - points[0].y, 2));
+    p1 = 0;
+    p2 = 1;
+    for (i = 0; i < n - 1; i++) {
+        for (j = i + 1; j < n; j++) {
+            dist = sqrt(pow(points[j].x - points[i].x, 2) +
+                        pow(points[j].y - points[i].y, 2));
+
+            if (dist < minDist) {
+                minDist = dist;
+                p1 = i;
+                p2 = j;
+            }
+        }
+    }
+
+    printf("\nClosest Pair of Points:\n");
+    printf("(%d, %d) and (%d, %d)\n",
+           points[p1].x, points[p1].y,
+           points[p2].x, points[p2].y);
+
+    printf("Minimum Distance = %.2f\n", minDist);
+
+    return 0;
+}
